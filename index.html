@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Toxa Kashfiyot — Kvant Ilm-fani va Koinot Ensiklopediyasi (10 Katta Ilmiy Bob)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --deep-purple:#120b24;
+  --starry-black:#06020f;
+  --neon-green:#39ff14;
+  --neon-cyan:#00f5ff;
+  --accent-purple:#8a2be2;
+  --card-bg:rgba(18,11,36,0.85);
+  --border-neon:rgba(57,255,20,0.25);
+  --text-white:#f3f0fc;
+  --text-dim:#948bb3;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--starry-black);
+  color:var(--text-white);
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Koinotni eslatuvchi, sichqonchaga javob beruvchi yulduzlar tarmog'i */
+canvas#particleNet{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;
+  pointer-events:all;
+}
+
+.cosmos-wrap{
+  position:relative;
+  z-index:1;
+  pointer-events:none;
+}
+.interactive-zone{
+  pointer-events:auto;
+}
+
+header{
+  padding:1.2rem 3rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(6,2,15,0.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(57,255,20,0.25);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.brand{
+  font-family:'Fira Code',monospace;
+  font-size:1.6rem;
+  font-weight:700;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.brand span{
+  color:var(--neon-green);
+  text-shadow:0 0 10px var(--neon-green);
+}
+.lab-badge{
+  font-size:0.7rem;
+  background:rgba(57,255,20,0.12);
+  border:1px solid var(--neon-green);
+  color:var(--neon-green);
+  padding:2px 8px;
+  border-radius:4px;
+}
+nav{
+  display:flex;
+  gap:1.5rem;
+  align-items:center;
+}
+nav a{
+  font-family:'Fira Code',monospace;
+  font-size:0.9rem;
+  color:var(--text-dim);
+  text-decoration:none;
+  transition:all 0.3s;
+}
+nav a:hover{
+  color:var(--neon-green);
+  text-shadow:0 0 8px var(--neon-green);
+}
+.lang-box{
+  display:flex;
+  background:rgba(18,11,36,0.9);
+  border:1px solid rgba(57,255,20,0.3);
+  border-radius:6px;
+  padding:3px;
+}
+.l-btn{
+  background:transparent;
+  border:none;
+  color:var(--text-dim);
+  padding:4px 10px;
+  font-family:'Fira Code',monospace;
+  font-size:0.8rem;
+  cursor:pointer;
+  border-radius:4px;
+  transition:all 0.2s;
+}
+.l-btn.active{
+  background:var(--neon-green);
+  color:#000;
+  font-weight:700;
+  box-shadow:0 0 10px var(--neon-green);
+}
+
+.hero{
+  padding:3.5rem 2rem 2rem;
+  max-width:1250px;
+  margin:0 auto;
+  text-align:center;
+}
+.quantum-tag{
+  font-family:'Fira Code',monospace;
+  font-size:0.85rem;
+  color:var(--neon-cyan);
+  background:rgba(0,245,255,0.08);
+  border:1px solid rgba(0,245,255,0.3);
+  padding:6px 16px;
+  border-radius:20px;
+  display:inline-block;
+  margin-bottom:1.2rem;
+  text-shadow:0 0 8px rgba(0,245,255,0.4);
+}
+.hero h1{
+  font-size:clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight:700;
+  line-height:1.15;
+  margin-bottom:1.2rem;
+  background:linear-gradient(135deg,#ffffff 20%,#00f5ff 60%,#39ff14 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* Kod yozilayotgandek teriladigan matn */
+.code-typing-box{
+  font-family:'Fira Code',monospace;
+  font-size:1.35rem;
+  color:var(--neon-green);
+  min-height:2.6rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:2.5rem;
+}
+.code-prefix{
+  color:var(--text-dim);
+  margin-right:8px;
+}
+.typing-line{
+  border-right:3px solid var(--neon-green);
+  padding-right:6px;
+  animation:codeCursor 0.7s infinite;
+}
+@keyframes codeCursor{50%{border-color:transparent;}}
+
+/* Glitch slayd-shou */
+.glitch-showcase{
+  position:relative;
+  width:100%;
+  max-width:1150px;
+  height:460px;
+  margin:0 auto 3.5rem;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(57,255,20,0.35);
+  box-shadow:0 0 40px rgba(57,255,20,0.15), 0 20px 60px rgba(0,0,0,0.9);
+  background:var(--deep-purple);
+}
+.glitch-slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 0.6s ease;
+  display:flex;
+  align-items:flex-end;
+}
+.glitch-slide.active{
+  opacity:1;
+}
+.glitch-slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.glitching{
+  animation:glitchAnim 0.35s steps(2, start) forwards;
+}
+@keyframes glitchAnim{
+  0%{transform:translate(0);filter:none;}
+  20%{transform:translate(-5px, 3px);filter:hue-rotate(90deg) contrast(150%);}
+  40%{transform:translate(5px, -3px);filter:invert(20%);}
+  60%{transform:translate(-3px, -2px);filter:hue-rotate(180deg);}
+  80%{transform:translate(4px, 2px);filter:none;}
+  100%{transform:translate(0);filter:none;}
+}
+.glitch-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(6,2,15,0.95) 0%, rgba(6,2,15,0.3) 60%, transparent 100%);
+}
+.slide-meta{
+  position:relative;
+  z-index:2;
+  padding:2.5rem;
+  text-align:left;
+  width:100%;
+}
+.slide-meta h3{
+  font-family:'Fira Code',monospace;
+  font-size:1.8rem;
+  color:#fff;
+  margin-bottom:0.5rem;
+  text-shadow:0 0 10px rgba(0,245,255,0.6);
+}
+.slide-meta p{
+  color:var(--text-dim);
+  font-size:1.05rem;
+  max-width:800px;
+}
+
+/* Mundarija / Table of Contents */
+.toc-container{
+  max-width:1250px;
+  margin:0 auto 4rem;
+  padding:2.2rem;
+  background:rgba(18,11,36,0.85);
+  border:1px solid rgba(0,245,255,0.3);
+  border-radius:18px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.6);
+}
+.toc-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.8rem;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.toc-header h2{
+  font-family:'Fira Code',monospace;
+  font-size:1.6rem;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.toc-header h2 span{
+  color:var(--neon-cyan);
+}
+.toc-pill-count{
+  font-family:'Fira Code',monospace;
+  font-size:0.8rem;
+  background:rgba(0,245,255,0.12);
+  color:var(--neon-cyan);
+  border:1px solid var(--neon-cyan);
+  padding:3px 10px;
+  border-radius:20px;
+}
+.toc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:1rem;
+}
+.toc-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  background:rgba(6,2,15,0.6);
+  border:1px solid rgba(57,255,20,0.2);
+  border-radius:10px;
+  color:var(--text-white);
+  text-decoration:none;
+  font-family:'Fira Code',monospace;
+  font-size:0.85rem;
+  transition:all 0.25s;
+}
+.toc-link:hover{
+  border-color:var(--neon-green);
+  background:rgba(57,255,20,0.1);
+  transform:translateY(-2px);
+  color:var(--neon-green);
+}
+.toc-num{
+  background:var(--neon-green);
+  color:#000;
+  font-weight:700;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:0.75rem;
+}
+
+/* 10 ta Katta Ilmiy Bob */
+.science-chapters{
+  max-width:1250px;
+  margin:0 auto 6rem;
+  padding:0 2rem;
+}
+.chapter-card{
+  background:var(--card-bg);
+  border:1px solid var(--border-neon);
+  border-radius:22px;
+  padding:3.5rem 3rem;
+  margin-bottom:4rem;
+  box-shadow:0 20px 50px rgba(0,0,0,0.7), 0 0 30px rgba(57,255,20,0.06);
+  position:relative;
+  overflow:hidden;
+}
+.chapter-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;
+  width:6px;height:100%;
+  background:linear-gradient(to bottom, var(--neon-green), var(--neon-cyan));
+}
+.ch-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:1.8rem;
+  flex-wrap:wrap;
+  gap:1rem;
+}
+.ch-badge{
+  font-family:'Fira Code',monospace;
+  font-size:0.85rem;
+  color:var(--neon-green);
+  background:rgba(57,255,20,0.1);
+  border:1px solid var(--neon-green);
+  padding:5px 14px;
+  border-radius:6px;
+}
+.ch-level{
+  font-family:'Fira Code',monospace;
+  font-size:0.8rem;
+  color:var(--neon-cyan);
+}
+.ch-title{
+  font-size:2.3rem;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:1rem;
+  line-height:1.2;
+}
+.ch-lead{
+  color:var(--text-dim);
+  font-size:1.15rem;
+  line-height:1.7;
+  margin-bottom:2.5rem;
+}
+
+.ch-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:3rem;
+  align-items:center;
+  margin-bottom:2.5rem;
+}
+.ch-img-box{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(0,245,255,0.3);
+  box-shadow:0 15px 35px rgba(0,0,0,0.8);
+}
+.ch-img-box img{
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  display:block;
+  transition:transform 0.5s ease;
+}
+.ch-img-box:hover img{
+  transform:scale(1.04);
+}
+.ch-caption{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  padding:1rem;
+  background:rgba(6,2,15,0.85);
+  font-family:'Fira Code',monospace;
+  font-size:0.8rem;
+  color:var(--neon-cyan);
+  border-top:1px solid rgba(0,245,255,0.2);
+}
+
+.ch-content h4{
+  font-size:1.4rem;
+  color:var(--neon-cyan);
+  margin-bottom:1rem;
+  font-family:'Fira Code',monospace;
+}
+.ch-content p{
+  color:#d4cce6;
+  line-height:1.8;
+  margin-bottom:1.2rem;
+  font-size:1.02rem;
+}
+
+/* Formula & Scientific Box */
+.formula-box{
+  background:rgba(6,2,15,0.9);
+  border:1px dashed var(--neon-green);
+  border-radius:12px;
+  padding:1.5rem;
+  margin:2rem 0;
+  font-family:'Fira Code',monospace;
+}
+.formula-box h5{
+  color:var(--neon-green);
+  font-size:0.95rem;
+  margin-bottom:0.8rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.formula-math{
+  font-size:1.25rem;
+  color:#fff;
+  background:rgba(57,255,20,0.06);
+  padding:8px 14px;
+  border-radius:6px;
+  display:inline-block;
+  margin-bottom:0.8rem;
+}
+.formula-desc{
+  font-size:0.88rem;
+  color:var(--text-dim);
+  line-height:1.6;
+}
+
+/* Key Takeaways list */
+.insights-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+  margin-top:2rem;
+}
+.insight-item{
+  background:rgba(6,2,15,0.6);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:1.4rem;
+  transition:all 0.3s;
+}
+.insight-item:hover{
+  border-color:var(--neon-cyan);
+  transform:translateY(-3px);
+}
+.insight-item h6{
+  font-family:'Fira Code',monospace;
+  font-size:1rem;
+  color:var(--neon-green);
+  margin-bottom:0.5rem;
+}
+.insight-item p{
+  font-size:0.92rem;
+  color:var(--text-dim);
+  line-height:1.6;
+}
+
+/* Interactive Science Lab Tools */
+.lab-tool{
+  background:rgba(18,11,36,0.9);
+  border:1px solid var(--neon-cyan);
+  border-radius:16px;
+  padding:2rem;
+  margin-top:2.5rem;
+}
+.lab-tool h5{
+  font-family:'Fira Code',monospace;
+  color:var(--neon-cyan);
+  font-size:1.15rem;
+  margin-bottom:1rem;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.lab-inputs{
+  display:flex;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:1.2rem;
+}
+.lab-input-group{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.lab-input-group label{
+  font-family:'Fira Code',monospace;
+  font-size:0.85rem;
+  color:var(--text-dim);
+}
+.lab-input-group input, .lab-input-group select{
+  background:rgba(6,2,15,0.9);
+  border:1px solid rgba(57,255,20,0.4);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:6px;
+  font-family:'Fira Code',monospace;
+  font-size:0.9rem;
+}
+.calc-btn{
+  background:var(--neon-green);
+  color:#000;
+  border:none;
+  padding:10px 22px;
+  border-radius:6px;
+  font-family:'Fira Code',monospace;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.25s;
+  align-self:flex-end;
+}
+.calc-btn:hover{
+  box-shadow:0 0 15px var(--neon-green);
+}
+.calc-res{
+  font-family:'Fira Code',monospace;
+  font-size:1.05rem;
+  color:var(--neon-green);
+  padding:1rem;
+  background:rgba(6,2,15,0.8);
+  border-radius:8px;
+  border-left:3px solid var(--neon-green);
+}
+
+footer{
+  text-align:center;
+  padding:3.5rem 2rem;
+  border-top:1px solid rgba(57,255,20,0.25);
+  background:rgba(6,2,15,0.95);
+  color:var(--text-dim);
+  font-family:'Fira Code',monospace;
+  font-size:0.9rem;
+}
+
+@media(max-width:900px){
+  header{padding:1rem;}
+  nav{display:none;}
+  .ch-grid{grid-template-columns:1fr;}
+  .glitch-showcase{height:340px;}
+  .chapter-card{padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+<!-- Koinot yulduzlar tarmog'i canvas (sichqoncha harakatiga javob beruvchi) -->
+<canvas id="particleNet"></canvas>
+
+<div class="cosmos-wrap">
+  <header class="interactive-zone">
+    <div class="brand">
+      TOXA <span>KASHFIYOT</span>
+      <span class="lab-badge">LAB 2026</span>
+    </div>
+    <nav>
+      <a href="#hero">Bosh sahifa</a>
+      <a href="#mundarija">10 ta Bob</a>
+      <a href="#bob-1">Kvant</a>
+      <a href="#bob-2">JWST</a>
+      <a href="#bob-6">Tokamak</a>
+      <a href="#bob-9">Kvant PC</a>
+    </nav>
+    <div class="lang-box">
+      <button class="l-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="l-btn" onclick="setLang('ru')">RU</button>
+      <button class="l-btn" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <section class="hero interactive-zone" id="hero">
+    <div class="quantum-tag">
+      🔬 <span>Fundamental Ilm-Fan va Kvant Kosmologiyasi</span>
+    </div>
+    <h1>
+      Koinot va Ilm-Fan Sir-Asrorlari Ensiklopediyasi
+    </h1>
+
+    <!-- Kod yozilayotgandek teriluvchi matn -->
+    <div class="code-typing-box">
+      <span class="code-prefix">&gt; research.execute:</span>
+      <span class="typing-line" id="codeTypingTarget">Sirlarni ochamiz...</span>
+    </div>
+
+    <!-- Glitch effekti bilan almashuvchi slayd-shou -->
+    <div class="glitch-showcase" id="glitchBox">
+      <div class="glitch-slide active">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80" alt="Teleskop va galaktikalar"/>
+        <div class="glitch-overlay"></div>
+        <div class="slide-meta">
+          <h3>James Webb Teleskopi va Yangi Galaktikalar</h3>
+          <p>Koinotning 13.5 milliard yil oldingi dastlabki yorug'lik sirlari, qizilga siljish z=14.32 va ekzo-sayyoralar atmosferasi spektroskopik tahlili.</p>
+        </div>
+      </div>
+
+      <div class="glitch-slide">
+        <img src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=1600&q=80" alt="Mikroskop ostidagi kashfiyotlar"/>
+        <div class="glitch-overlay"></div>
+        <div class="slide-meta">
+          <h3>Mikroskop Ostidagi Kvant Dunyosi</h3>
+          <p>2D Grafen panjaralari, molekulyar o'z-o'zini yig'ish, kvant tunnel effekti va onkologik nishonli aqlli nanorobotlar.</p>
+        </div>
+      </div>
+
+      <div class="glitch-slide">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1600&q=80" alt="Kvant kompyuteri"/>
+        <div class="glitch-overlay"></div>
+        <div class="slide-meta">
+          <h3>Kvant Kompyuterlari va Supero'tkazuvchanlik</h3>
+          <p>Kubitlarning superpozitsiya va chalkashlik (entanglement) holati yordamida million yillik hisob-kitoblarni soniyalarda yechish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUNDARIJA: 10 ta Katta Ilmiy Bob -->
+  <section class="toc-container interactive-zone" id="mundarija">
+    <div class="toc-header">
+      <h2><span>📚</span> Ensiklopediya Mundarijasi (10 ta Katta Bob)</h2>
+      <span class="toc-pill-count">10 BOB • TO'LIQ ILMIY MATERIALLAR</span>
+    </div>
+    <div class="toc-grid">
+      <a href="#bob-1" class="toc-link"><span class="toc-num">1</span> 1. Kvant Mexanikasi & Superpozitsiya</a>
+      <a href="#bob-2" class="toc-link"><span class="toc-num">2</span> 2. JWST & Chuqur Koinot</a>
+      <a href="#bob-3" class="toc-link"><span class="toc-num">3</span> 3. Nanotexnologiya & Grafen</a>
+      <a href="#bob-4" class="toc-link"><span class="toc-num">4</span> 4. CRISPR 3.0 Gen Muhandisligi</a>
+      <a href="#bob-5" class="toc-link"><span class="toc-num">5</span> 5. Neyromorfik Hisoblash & AI</a>
+      <a href="#bob-6" class="toc-link"><span class="toc-num">6</span> 6. Termoyadroviy Sintez (Tokamak)</a>
+      <a href="#bob-7" class="toc-link"><span class="toc-num">7</span> 7. Gravitatsion To'lqinlar & Qora Tuynuk</a>
+      <a href="#bob-8" class="toc-link"><span class="toc-num">8</span> 8. Supero'tkazuvchanlik & Meysner</a>
+      <a href="#bob-9" class="toc-link"><span class="toc-num">9</span> 9. Kvant Kompyuterlari & Kubitlar</a>
+      <a href="#bob-10" class="toc-link"><span class="toc-num">10</span> 10. Kosmik Kolonizatsiya & ISRU</a>
+    </div>
+  </section>
+
+  <!-- 10 TA ILMIY BOB MATERIALLARI -->
+  <main class="science-chapters interactive-zone">
+
+    <!-- BOB 1 -->
+    <article class="chapter-card" id="bob-1">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 01 • KVANT NAZARIYASI</span>
+        <span class="ch-level">FUNDAMENTAL FIZIKA • MIKROOLAM</span>
+      </div>
+      <h2 class="ch-title">Kvant Mexanikasi, To'lqin-Zarra Dualizmi va Superpozitsiya</h2>
+      <p class="ch-lead">
+        Subatomik zarralar olamida klassik Nyuton fizikasi qonunlari o'z kuchini yo'qotadi. Elektronlar va fotonlar bir vaqtning o'zida ham to'lqin, ham diskret zarra xossalarini namoyon etadi.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="Kvant mexanikasi interferensiyasi"/>
+          <div class="ch-caption">Subatomik to'lqin funksiyasi interferensiyasi va ikki tirqishli tajriba</div>
+        </div>
+        <div class="ch-content">
+          <h4>Subatomik Olamning Ajib Qonuniyatlari</h4>
+          <p>
+            Maks Plank 1900-yilda nurlanish diskret energiya porttsiyalari — kvantlar ko'rinishida tarqalishini kashf etdi. Luyi de Broyl esa barcha materiya to'lqin tabiatiga egaligini isbotladi (λ = h / p).
+          </p>
+          <p>
+            Ervin Shryodinger to'lqin funksiyasi (Ψ) orqali zarraning fazoda ma'lum vaqtda topilish ehtimollik zichligini ifodaladi. Kuzatuvchi aralashgunga qadar zarra bir vaqtning o'zida barcha mumkin bo'lgan holatlarda (superpozitsiya) mavjud bo'ladi.
+          </p>
+          <p>
+            Verner Heysenberkning noaniqlik prinsipi esa zarraning o'rni (x) va impulsini (p) bir vaqtning o'zida mutlaq aniqlik bilan o'lchash prinsipial jihatdan imkonsiz ekanligini ko'rsatdi.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h5>📐 Fundamental Kvant Formulalari</h5>
+        <div class="formula-math">iℏ ∂Ψ/∂t = ĤΨ &nbsp;|&nbsp; Δx · Δp ≥ ℏ / 2 &nbsp;|&nbsp; E = h·ν</div>
+        <div class="formula-desc">
+          Bu yerda: ℏ = h / (2π) — keltirilgan Plank doimiysi; Ψ — tizimning to'lqin funksiyasi; Ĥ — Gamilton operatori (to'liq energiya); Δx va Δp — koordinata va impuls noaniqliklari.
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Ikki Tirqishli Tajriba</h6>
+          <p>Yagona elektron tirqishlardan o'tayotganda o'z-o'zi bilan interferensiya hosil qiladi, biroq detektor qo'yilishi bilan to'lqin funksiyasi kollapsga uchrab, aniq bir nuqtada paydo bo'ladi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Kvant Chalkashlik (Entanglement)</h6>
+          <p>Eynshteyn "g'ayritabiiy masofaviy ta'sir" deb atagan hodisa: o'zaro bog'langan ikkita zarra oraliq masofasidan qat'i nazar bir zumda bir-birining spini holatini belgilaydi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Kvant Tunnel Effekti</h6>
+          <p>Klassik fizikada zarraning potensial to'siqdan o'tishi imkonsiz bo'lsa-da, kvant olamida to'lqin funksiyasi to'siqdan sizib o'tib, zarraning narigi tomonda paydo bo'lishiga imkon beradi (Quyosh termoyadroviy sintezi asosi).</p>
+        </div>
+      </div>
+
+      <div class="lab-tool">
+        <h5>🔬 Interaktiv Kalkulyator: De Broyl To'lqin Uzunligi</h5>
+        <div class="lab-inputs">
+          <div class="lab-input-group">
+            <label>Zarra massasi (kg):</label>
+            <input type="number" id="deBroglieMass" value="9.109e-31" step="1e-32"/>
+          </div>
+          <div class="lab-input-group">
+            <label>Tezlik v (m/s):</label>
+            <input type="number" id="deBroglieVel" value="1000000" step="10000"/>
+          </div>
+          <button class="calc-btn" onclick="calcDeBroglie()">Hisoblash</button>
+        </div>
+        <div class="calc-res" id="deBroglieOut">
+          To'lqin uzunligi λ = 7.27 × 10⁻¹⁰ m (Rentgen nurlari diapazoni)
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 2 -->
+    <article class="chapter-card" id="bob-2">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 02 • ASTROFIZIKA</span>
+        <span class="ch-level">CHUQUR KOINOT • KOSMIK TELESKOPLAR</span>
+      </div>
+      <h2 class="ch-title">James Webb (JWST) va Chuqur Koinot Astrofizikasi</h2>
+      <p class="ch-lead">
+        Yer-Quyosh sistemasining Lagrange L2 nuqtasida (1.5 million km uzoqlikda) joylashgan JWST teleskopi 13.5 milliard yil oldin — Katta Portlashdan so'ng ilk yulduzlar paydo bo'lgan davrni ochib bermoqda.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Chuqur koinot galaktikalari JWST"/>
+          <div class="ch-caption">JADES-GS-z14-0 eng qadimgi galaktikasi va qizilga siljish spektri</div>
+        </div>
+        <div class="ch-content">
+          <h4>Infraqizil Ko'zlar Bilan Koinot Tongiga Qarab</h4>
+          <p>
+            Koinotning kengayishi sababli qadimgi galaktikalarning yorug'ligi kosmik qizilga siljish (Cosmological Redshift) natijasida ko'rinuvchi yorug'likdan infraqizil spektrga o'tgan. JWST 6.5 metrli 18 ta oltin qoplamali berilliy segmentlaridan iborat bosh ko'zgusiga ega.
+          </p>
+          <p>
+            Uning bortidagi NIRCam (Near-Infrared Camera) va MIRI (Mid-Infrared Instrument) asboblari -233°C gacha kriyogenik sovitiladi. Ushbu asboblar kosmik chang to'zonlaridan o'tib, yulduz tug'ilish maskanlarini va ekzo-sayyoralar atmosferasini zarracha darajasida tekshiradi.
+          </p>
+          <p>
+            Eng hayratlanarlisi, JWST Katta Portlashdan atigi 290 million yil keyingi davrda mavjud bo'lgan, kutilganidan ancha yorqin va ulkan galaktikalarni topdi, bu esa zamonaviy kosmologiya modellarini qayta ko'rib chiqishga undamoqda.
+          </p>
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>L2 Lagranj Gravitatsion Nuqtasi</h6>
+          <p>Yer va Quyosh gravitatsiyasining markazdan qochma kuch bilan muvozanatlashgan nuqtasi; minimal yonilg'i sarfi bilan bir yo'nalishda doimiy sovuq koinotga qarab turish imkonini beradi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Ekzo-sayyoralar Atmosferasi</h6>
+          <p>WASP-96b va K2-18b sayyoralari yulduz fonidan o'tayotganda yorug'lik yutilish chiziqlari orqali atmosferada suv bug'lari, karbonat angidrid va dimetilsulfid (DMS) izlari topildi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Kosmik Qizilga Siljish (z > 14)</h6>
+          <p>Yorug'lik to'lqinlarining Koinot kengayishi oqibatida cho'zilishi: z = (λ_kuzatilgan - λ_chiqarilgan) / λ_chiqarilgan formulasi orqali ob'ektning masofasi va yoshi aniqlanadi.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 3 -->
+    <article class="chapter-card" id="bob-3">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 03 • MODDIYOT VA KIMYO</span>
+        <span class="ch-level">NANOTEXNOLOGIYA • 2D MATERIAL LAR</span>
+      </div>
+      <h2 class="ch-title">Nanotexnologiyalar va 2D Materiallar: Grafen, Borofen, MXene</h2>
+      <p class="ch-lead">
+        Yagona atom qalinligidagi materiallar fizikasi materialshunoslikda misli ko'rilmagan inqilob yasadi. Grafen va uning analoglari mustahkamlik, issiqlik o'tkazuvchanlik va elektr harakatchanligi bo'yicha mutlaq rekordchilardir.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=800&q=80" alt="Grafen kristalli heksagonal panjarasi"/>
+          <div class="ch-caption">sp² gibridlangan uglerod atomlarining 2D asalarichilik kataksimon panjarasi</div>
+        </div>
+        <div class="ch-content">
+          <h4>Bitta Atom Qalinligidagi Superquvvat</h4>
+          <p>
+            2004-yilda Andrey Geym va Konstantin Novosyolov oddiy skotch yordamida grafitdan ajratib olgan grafen po'latdan 200 barobar mustahkam, olmosdan qattiqroq, ammo nihoyatda yengil va egiluvchan materialdir.
+          </p>
+          <p>
+            Grafenda elektronlar massasiz Dirak fermionlari kabi balistik tezlikda (yorug'lik tezligining 1/300 qismida) to'qnashuvsiz harakatlanadi. Bu xususiyat kelajakdagi teragerslik (THz) tranzistorlar va 10 barobar tezroq quvvatlanuvchi litiy-grafen batareyalari poydevoridir.
+          </p>
+          <p>
+            Tibbiyotda esa magnitli grafen nanorobotchalar qon tomirlari bo'ylab harakatlanib, dorini faqat saraton shishining o'ziga yetkazib berish (targeted drug delivery) sinovlarida ajoyib natija ko'rsatmoqda.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h5>⚙️ 2D Materiallar Xarakteristikalari Taqqoslovi</h5>
+        <div class="formula-desc">
+          • <strong>Grafen (Graphene):</strong> Cho'zilish mustahkamligi 130 GPa, issiqlik o'tkazuvchanligi 5000 W/(m·K), elektron harakatchanligi 200,000 cm²/(V·s).<br/>
+          • <strong>Borofen (Borophene):</strong> Anizotropik o'tkazuvchanlikka ega, grafendan ham pishiqroq bo'lish potentsialiga ega bor atomlari qatlami.<br/>
+          • <strong>MXene:</strong> Titan karbidlari/nitridlaridan tashkil topgan 2D qatlamlar — o'ta sig'imli superkondensatorlar va elektromagnit to'lqinlarni ekranlash ustasi.
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Balistik O'tkazuvchanlik</h6>
+          <p>Elektronlar atomlararo to'r tebranishlari (fononlar) bilan to'qnashmasdan to'g'ri chiziqli uchadi, bu issiqlik ajralishini deyarli nolga tushiradi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Nanorobotlar Onkologiyada</h6>
+          <p>Uzunligi 50-100 nanometr bo'lgan DNK-origami nanorobotlari trombin oqsilini faqat o'sma qon tomirida ochib, shishni qonsizlantirib o'ldiradi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Tuzsizlantirish Membranalari</h6>
+          <p>Grafen oksidi qatlamlarining 0.9 nm teshikchalari suv molekulalarini bemalol o'tkazadi, ammo tuz ionlarini (Na+, Cl-) 100% to'sib qoladi.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 4 -->
+    <article class="chapter-card" id="bob-4">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 04 • MOLEKULYAR BIOLOGIYA</span>
+        <span class="ch-level">CRISPR 3.0 • GENOM MUHANDISLIGI</span>
+      </div>
+      <h2 class="ch-title">CRISPR-Cas9 va Prime Editing: Tiriklik Kodini Tahrirlash</h2>
+      <p class="ch-lead">
+        Bakteriyalarning viruslarga qarshi immun tizimidan olingan CRISPR texnologiyasi insoniyat tarixida ilk bor genetik kodni Word hujjatidagi harflar kabi aniq almashtirish imkonini berdi.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" alt="DNK spiralining molekulyar tahrirlanishi"/>
+          <div class="ch-caption">Cas9 nukleaza oqsili va gid-RNK (gRNA) orqali DNKni maqsadli kesish</div>
+        </div>
+        <div class="ch-content">
+          <h4>Irsiy Kasalliklarga Qaqshatqich Zarba</h4>
+          <p>
+            Emmanuelle Charpentier va Jennifer Doudna kashf etgan CRISPR-Cas9 tizimi yo'naltiruvchi RNK (guide RNA) orqali zaruriy DNK ketma-ketligini topadi va Cas9 molekulyar qaychisi yordamida ikkala zanjirni kesadi.
+          </p>
+          <p>
+            Yangi avlod "Prime Editing" va "Base Editing" texnologiyalari esa DNKning ikkala zanjirini uzmasdan, faqat bitta nukleotidni (masalan, C ni T ga yoki A ni G ga) 99.9% aniqlik bilan o'zgartira oladi.
+          </p>
+          <p>
+            2023-yilda dunyoda birinchi marta oraqsimon hujayrali anemiya (Sickle Cell Disease) va beta-talassemiyani davolovchi Casgevy CRISPR preparati rasman tasdiqlandi. Bemorlarning suyak iligi hujayralari laboratoriyada tahrirlanib, qayta kiritilgach to'liq sog'ayish kuzatildi.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h5>🧬 CRISPR Ishlash Mexanizmi Bosqichlari</h5>
+        <div class="formula-desc">
+          1. <strong>Nishonni qidirish:</strong> 20 nukleotidli gRNK kompleksi PAM (Protospacer Adjacent Motif: NGG) ketma-ketligini taniydi.<br/>
+          2. <strong>DNKni yechish:</strong> Cas9 helikaza faolligi bilan DNK qo'sh spirali ochiladi va gRNK bilan komplementar juftlashadi.<br/>
+          3. <strong>Aniq kesish:</strong> RuvC va HNH domenlari fosfodiester bog'larini uzadi.<br/>
+          4. <strong>Tiklanish (NHEJ / HDR):</strong> Hujayra o'zini ta'mirlash chog'ida yangi kerakli gen blokini joylashtiradi.
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Sintetik Biologiya</h6>
+          <p>Olimlar laboratoriyada 100% sun'iy kimyoviy sintezlangan DNKga ega "Syn61" bakteriyasini yaratdilar — 64 kodondan 3 tasi to'liq olib tashlangan holda barqaror yashamoqda.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Qishloq Xo'jaligi</h6>
+          <p>Qurg'oqchilikka va sho'rlanishga chidamli, fotosintez samaradorligi 20% ga oshirilgan guruch va bug'doy navlari ocharchilik xavfini bartaraf etmoqda.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Bioetika va Qoidalar</h6>
+          <p>Inson embrionlarini modifikatsiya qilish bo'yicha qat'iy xalqaro moratoriylar mavjud; gen tahriri faqat somatik (nasldan naslga o'tmaydigan) hujayralarda ruxsat etiladi.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 5 -->
+    <article class="chapter-card" id="bob-5">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 05 • KOGNITIV TEXNOLOGIYALAR</span>
+        <span class="ch-level">NEYROMORFIK CHIPLAR • BIO-AI</span>
+      </div>
+      <h2 class="ch-title">Neyromorfik Hisoblash va Bio-Kremniy Sun'iy Intellekt</h2>
+      <p class="ch-lead">
+        Zamonaviy GPU va superkompyuterlar megavattlab elektr energiyasini sarflaydi. Inson miyasi esa atigi 20 vatt quvvat bilan olamni idrok etadi. Neyromorfik chiplar miya biologiyasini kremniyda takrorlaydi.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Neyromorfik chip va biologik neyronlar analogiyasi"/>
+          <div class="ch-caption">Spiking Neural Networks (SNN) va memristorlar arxitekturasi</div>
+        </div>
+        <div class="ch-content">
+          <h4>Fon Neyman To'sig'ini Yengib O'tish</h4>
+          <p>
+            An'anaviy kompyuterlarda protsessor (CPU) va xotira (RAM) alohida bo'lib, ular orasidagi ma'lumot uzatish shinalari (Von Neumann bottleneck) katta vaqt va energiya yo'qotishiga sabab bo'ladi.
+          </p>
+          <p>
+            Neyromorfik arxitekturalarda (masalan, Intel Loihi 2, IBM NorthPole va BrainScaleS) xotira va hisoblash sinapslarda birgalikda joylashadi. Ular uzluksiz raqamli oqim o'rniga faqat impuls kelgandagina quvvatlanuvchi Spiking Neural Networks (SNN) tamoyilida ishlaydi.
+          </p>
+          <p>
+            Natijada, sensor ma'lumotlarni (tovush, harakat, hid) tahlil qilishda bunday chiplar klassik protsessorlarga qaraganda 1000 baravar kamroq quvvat sarflab, real vaqtda tezroq xulosa chiqaradi.
+          </p>
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Memristor Texnologiyasi</h6>
+          <p>To'rtinchi fundamental elektron element — o'tgan zaryad miqdoriga qarab o'z qarshiligini eslab qoladi; biologik sinapsning plastisiyasini (LTP/LTD) to'liq modellashtiradi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Harakat Datchiklari (Neuromorphic Vision)</h6>
+          <p>Kadrlar bo'yicha suratga oluvchi kameralar o'rniga, har bir piksel faqat yorug'lik o'zgargandagina impuls beruvchi "Event-based" kameralar 10,000 fps tezlikda ishlaydi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Bio-Kremniy Gibridlari</h6>
+          <p>Laboratoriyada o'stirilgan jonli inson neyronlari kulturalari mikroelektrod massivlariga ulanib, "Pong" kompyuter o'yinini o'ynashni o'rganmoqda (DishBrain loyihasi).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 6 -->
+    <article class="chapter-card" id="bob-6">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 06 • ENERGETIKA</span>
+        <span class="ch-level">TERMOYADROVIY SINTEZ • TOKAMAK</span>
+      </div>
+      <h2 class="ch-title">Sun'iy Quyosh: Termoyadroviy Sintez va Tokamak Reaktorlari</h2>
+      <p class="ch-lead">
+        Quyosh qa'rida yulduzlarni yondiruvchi termoyadroviy sintez yer yuzida qayta yaratilmoqda. Bir stakan dengiz suvidan olinadigan deyteriy bir barrel neftdan ko'ra ko'proq energiya berish quvvatiga ega.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Tokamak reaktori plazma kamerasi"/>
+          <div class="ch-caption">150 million °C haroratdagi plazmani ushlab turuvchi toroidal magnit qafas</div>
+        </div>
+        <div class="ch-content">
+          <h4>Yulduzlar Otashini Yerda Jilovlash</h4>
+          <p>
+            An'anaviy atom stansiyalari og'ir uran yadrosining bo'linishiga (fission) asoslangan bo'lsa, termoyadroviy sintez (fusion) eng yengil vodorod izotoplarini — deyteriy (²H) va tritiyni (³H) geliyga birlashtiradi.
+          </p>
+          <p>
+            Ushbu jarayon yadroviy chiqindisiz, portlash xavfisiz va karbonat chiqindilarisiz amalga oshadi. Biroq musbat zaryadlangan yadrolar bir-birini itaruvchi Kulon to'sig'ini yengishi uchun gazni 150-200 million daraja Selsiygacha (Quyosh yadrosidan 10 barobar issiqroq!) qizdirish lozim.
+          </p>
+          <p>
+            Fransiyada qurilayotgan dunyodagi eng yirik ITER xalqaro loyihasi va AQShdagi NIF lazerli sintez laboratoriyalari Q > 1 (sarflangandan ko'proq energiya ajratish) marrasini muvaffaqiyatli zabt etishmoqda.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h5>☀️ Asosiy Termoyadroviy Reaksiya Formulasi</h5>
+        <div class="formula-math">²₁H + ³₁H ➔ ⁴₂He (3.5 MeV) + n (14.1 MeV) + 17.6 MeV energiya</div>
+        <div class="formula-desc">
+          Bunda ajralib chiqadigan neytron (n) reaktor devoridagi litiy g'ilofga urilib issiqlik hosil qiladi va turbinalar orqali elektr toki ishlab chiqariladi.
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Toroidal Magnit Maydoni</h6>
+          <p>Hech qanday moddiy jism 150 mln daraja haroratga chiday olmaydi, shuning uchun plazma kuchli o'ta o'tkazuvchan magnitlar yordamida bo'shliqda muallaq ushlab turiladi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Yoqilg'i Resursi Cheksiz</h6>
+          <p>Deyteriy okean suvlarida millionlab yillarga yetadigan miqdorda bor, tritiy esa reaktor ichida litiyni neytronlar bilan nurlantirish orqali hosil qilinadi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Xavfsizlik Kafolati</h6>
+          <p>Har qanday nosozlik yuz berganda plazma bir zumda sovib, reaksiya o'z-o'zidan to'xtaydi — Chernobildagi kabi zanjirli reaksiyalar sodir bo'lishi fizik jihatdan mumkin emas.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 7 -->
+    <article class="chapter-card" id="bob-7">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 07 • GRAVITATSIYA VA NISBIYLIK</span>
+        <span class="ch-level">FAZO-VAQT EGRILIGI • SINGULYARLIK</span>
+      </div>
+      <h2 class="ch-title">Gravitatsion To'lqinlar va Qora Tuynuklar Singulyarligi</h2>
+      <p class="ch-lead">
+        Albert Eynshteyn 1915-yilda fazo va vaqt yagona to'rt o'lchamli to'qima ekanligini bashorat qilgan edi. Bir asr o'tib, LIGO interferometrlari milliard yorug'lik yili naridagi qora tuynuklar to'qnashuvini eshitdi.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80" alt="Qora tuynuk akkretion diski va hodisalar gorizonti"/>
+          <div class="ch-caption">Event Horizon Telescope (EHT) tomonidan suratga olingan M87* supermassiv qora tuynugi</div>
+        </div>
+        <div class="ch-content">
+          <h4>Fazo-Vaqt To'qimasining Tebranishlari</h4>
+          <p>
+            Massiv jismlar (neytron yulduzlar yoki qora tuynuklar) o'zaro shiddatli aylanganda fazo-vaqt matosida gravitatsion to'lqinlar — suvga tosh tashlaganda hosil bo'ladigan halqalarga o'xshash tebranishlar tarqatadi.
+          </p>
+          <p>
+            LIGO va Virgo 4 kilometrlik optik lazer interferometrlari proton o'lchamining 1/10,000 qismiga teng siljishni o'lchay oladi. 2015-yil 14-sentyabrda GW150914 signali — ikkita qora tuynuk birlashuvidan chiqqan to'lqinlar insoniyat tomonidan ilk bor qayd etildi.
+          </p>
+          <p>
+            Event Horizon Telescope esa butun Yer sharidagi radioteleskoplarni yagona ulkan antenna tarmog'iga birlashtirib, M87* va bizning Galaktikamiz markazidagi Sagittarius A* qora tuynuklarining hodisalar gorizonti (Event Horizon) soyasini to'g'ridan-to'g'ri suratga oldi.
+          </p>
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Hodisalar Gorizonti</h6>
+          <p>Shvartsild radiusi (r_s = 2GM/c²) bilan chegaralangan sfera — bu nuqtadan so'ng qochish tezligi yorug'lik tezligidan oshadi va hech qanday axborot tashqariga chiqa olmaydi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Gravitatsion Vaqt Sekinlashishi</h6>
+          <p>Kuchli gravitatsion maydonda vaqt sekinroq o'tadi. Qora tuynuk yaqinida bir necha soat o'tkazgan fazogir uchun Yerdagi vaqt o'nlab yillar oldinga ketadi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Hoking Nurlanishi</h6>
+          <p>Stiven Hoking isbotlaganidek, hodisalar gorizonti chegarasidagi kvant tebranishlari (zarra va antizarra juftliklari ajralishi) natijasida qora tuynuklar juda sekin bug'lanib boradi.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 8 -->
+    <article class="chapter-card" id="bob-8">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 08 • KONDENSIYALANGAN MATERIYA</span>
+        <span class="ch-level">SUPERO'TKAZUVCHANLIK • MEYSNER EFFEKTI</span>
+      </div>
+      <h2 class="ch-title">Yuqori Haroratli Supero'tkazuvchanlik va Metamateriallar</h2>
+      <p class="ch-lead">
+        Elektr tokini hech qanday qarshiliksiz va energiya yo'qotishsiz uzatish fiziklar orzusi. Xona haroratidagi supero'tkazuvchanlik kashf etilsa, global energetika tizimi va transport tubdan o'zgaradi.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Supero'tkazgich ustidagi magnit levitatsiyasi"/>
+          <div class="ch-caption">Meysner effekti tufayli suyuq azotda sovutilgan magnitning havoda muallaq turishi</div>
+        </div>
+        <div class="ch-content">
+          <h4>Nol Qarshilik va Kvant Qulflash</h4>
+          <p>
+            Oddiy o'tkazgichlarda erkin elektronlar kristall panjara tebranishlariga to'qnashib, energiyani issiqlik sifatida yo'qotadi. Supero'tkazgichlarda esa ma'lum kritik haroratdan (T_c) pastda elektronlar Kuper juftliklariga (Cooper pairs) birlashadi va panjara bilan to'qnashuvsiz oqadi.
+          </p>
+          <p>
+            Meysner effekti — supero'tkazgich ichidan tashqi magnit maydon chiziqlarining to'liq siqib chiqarilishidir. Ushbu holat "kvant levitatsiyasi"ni yuzaga keltiradi va 600 km/soat tezlikda relssiz uchuvchi Maglev tezyurar poyezdlarida qo'llaniladi.
+          </p>
+          <p>
+            Shuningdek, sun'iy yaratilgan optik metamateriallar salbiy sinish ko'rsatkichiga (negative refractive index) ega bo'lib, yorug'lik to'lqinlarini jism atrofidan aylanib o'tishga majbur qiladi — bu haqiqiy ko'rinmaslik matolari (cloaking devices) yaratish sari yo'l ochadi.
+          </p>
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Yo'qotishsiz Elektr Tarmoqlari</h6>
+          <p>Hozirgi dunyo elektr energiyasining 8-15% qismi uzatish simlaridagi qizish natijasida isrof bo'ladi. Supero'tkazgichlar butun qit'alararo energiyani 100% samaradorlik bilan eltadi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>O'ta Kuchli Tomograflar (MRI)</h6>
+          <p>Tibbiyotdagi eng kuchli 7-Tesla va 11-Tesla MRI skanerlari suyuq geliy bilan sovutilgan niobiy-titan supero'tkazuvchi solenoidlari yordamida inson miyasi tomirlarini mikron darajasida ko'rsatadi.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Gidridlar va Yuqori Bosim</h6>
+          <p>LaH₁₀ (Lantan gidridi) moddasi 1.7 million atmosfera bosim ostida -13°C da supero'tkazuvchanlikka erishdi; olimlar normal bosimda ishlovchi kompozitsiyalarni qidirmoqda.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 9 -->
+    <article class="chapter-card" id="bob-9">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 09 • KVANT INFORMATIKASI</span>
+        <span class="ch-level">KUBITLAR • QUANTUM SUPREMACY</span>
+      </div>
+      <h2 class="ch-title">Kvant Kompyuterlari Arxitekturasi va Kvant Ustunligi</h2>
+      <p class="ch-lead">
+        Klassik kompyuterlar bitlari faqat 0 yoki 1 bo'la oladi. Kvant kompyuterining asosiy birligi — kubit (qubit) esa bir vaqtning o'zida har ikkala holat kombinatsiyasida bo'lishi mumkin.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80" alt="Suyultirilgan geliy oltin kriostati kvant kompyuteri"/>
+          <div class="ch-caption">15 millikelvin (-273.135 °C) haroratda ishlovchi IBM & Google kvant kriostati</div>
+        </div>
+        <div class="ch-content">
+          <h4>Eksponensial Hisoblash Quvvati</h4>
+          <p>
+            N ta klassik bit faqat 1 ta raqamni saqlay oladi. N ta chalkashgan kubit esa bir zumda 2ᴺ ta holatni parallel ravishda qayta ishlaydi. Masalan, 300 ta mukammal kubit bir vaqtning o'zida ma'lum Koinotdagi barcha atomlar sonidan ham ko'proq raqamlarni ifodalay oladi!
+          </p>
+          <p>
+            Piter Shor 1994-yilda ishlab chiqqan Shora algoritmi zamonaviy bank tizimlarini himoyalovchi RSA kriptografik shifrlashini bir necha daqiqada sindirish quvvatiga ega. Shu bois hozir butun dunyo Post-Quantum Cryptography (PQC) standartlariga o'tmoqda.
+          </p>
+          <p>
+            Google (Sycamore, Willow) va IBM (Condor, Heron) protsessorlari o'ta o'tkazuvchan Jozeffson kontaktlarida qurilgan bo'lib, mutlaq nol haroratga yaqin kriyostatlarda saqlanadi.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h5>💻 Kubit Holati va Blox Sferasi</h5>
+        <div class="formula-math">|Ψ⟩ = α|0⟩ + β|1⟩ &nbsp;|&nbsp; |α|² + |β|² = 1</div>
+        <div class="formula-desc">
+          Bu yerda α va β — kompleks ehtimollik amplitudalari. O'lchash o'tkazilganda to'lqin funksiyasi kollaps bo'lib, |0⟩ holati |α|² ehtimollik bilan, |1⟩ holati esa |β|² ehtimollik bilan o'qiladi.
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Molekulyar Simulyatsiya</h6>
+          <p>Yangi dori vositalari va kimyoviy o'g'itlarni sintez qilish uchun murakkab oqsil molekulalarini modellashtirish faqat kvant hisoblagichlarda imkonlidir.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Logistik Optimallashtirish</h6>
+          <p>Kvant tavlash (Quantum Annealing) orqali global yetkazib berish zanjirlari, havo harakati boshqaruvi va moliya portfellarini soniyalarda optimallashtirish.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Kvant Xatolarini Tuzatish (QEC)</h6>
+          <p>Issiqlik shovqini va dekoherentsiyani yengish uchun bir nechta jismoniy kubitlarni yagona mantiqiy xatosiz kubitga birlashtiruvchi Surface Code texnologiyasi rivojlanmoqda.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- BOB 10 -->
+    <article class="chapter-card" id="bob-10">
+      <div class="ch-header">
+        <span class="ch-badge">BOB 10 • KOSMIK KELAJAK</span>
+        <span class="ch-level">KOLONIZATSIYA • ISRU BIOTEXNOLOGIYALAR</span>
+      </div>
+      <h2 class="ch-title">Sayyoralararo Kolonizatsiya va Kosmik Biotexnologiyalar</h2>
+      <p class="ch-lead">
+        Insoniyat bir sayyorada cheklanib qolmasligi lozim. Oyning Artemis bazalari va Mars koloniyalari yopiq bioregenerativ hayot ta'minoti va joyidagi resurslardan foydalanish (ISRU) orqali barpo etiladi.
+      </p>
+
+      <div class="ch-grid">
+        <div class="ch-img-box">
+          <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80" alt="Mars va Oy kolonizatsiya gumbazlari"/>
+          <div class="ch-caption">Mars regoliti va oltingugurt betonidan 3D bosib chiqariluvchi yashash gumbazlari</div>
+        </div>
+        <div class="ch-content">
+          <h4>Boshqa Sayyoralarda Hayot Tizimini Yaratish</h4>
+          <p>
+            Yerdan har bir kilogramm yukni koinotga ko'tarish o'ta qimmatga tushadi. Shu bois yangi doktrina ISRU (In-Situ Resource Utilization) — joyidagi resurslardan foydalanishga asoslanadi.
+          </p>
+          <p>
+            NASA Perseverance roverining MOXIE qurilmasi Marsning 96% karbonat angidridli siyrak atmosferasidan qattiq oksidli elektroliz orqali soatiga 12 gramm toza nafas oladigan kislorod ajratib oldi.
+          </p>
+          <p>
+            Kosmik radiatsiya (quyosh shamollari va galaktik kosmik nurlar) xavfidan himoyalanish uchun Oy va Mars bazalari qadimiy lava naylarida (lava tubes) joylashtiriladi yoki gumbazlar bir necha metr qalinlikdagi mahalliy regolit qatlami bilan qoplanadi.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <h5>🚀 Sabatier Reaksiyasi (Marsda Raketa Yoqilg'isi Olish)</h5>
+        <div class="formula-math">CO₂ + 4H₂ ➔ CH₄ (Metan yoqilg'isi) + 2H₂O (Suv) &nbsp;[Ru/Al₂O₃ katalizatori, 400°C]</div>
+        <div class="formula-desc">
+          Mars qutblaridagi muzdan olingan vodorod va atmosferadagi CO₂ gazini aralashtirib metan gazi olinadi va Starship kemalarining Yerga qaytishi ta'minlanadi.
+        </div>
+      </div>
+
+      <div class="insights-row">
+        <div class="insight-item">
+          <h6>Yopiq Biosferalar</h6>
+          <p>Chlorella va Spirulina mikroo'tlari yordamida karbonat angidridni yutib, 98% kislorod va ozuqaviy biomassa ishlab chiqaruvchi ixcham fotobioreaktorlar.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Sun'iy Gravitatsiya</h6>
+          <p>Uzoq yulduzlararo parvozlarda suyak zichligi va mushaklar atrofiyasining oldini olish uchun markazdan qochma kuchga asoslangan aylanuvchi modullar.</p>
+        </div>
+        <div class="insight-item">
+          <h6>Yulduzlararo Foton Yelkanlari</h6>
+          <p>Breakthrough Starshot loyihasi: Yerdan otiluvchi 100 gigavattlik lazer nurlari grammlik mikrozondlarni yorug'lik tezligining 20% gacha tezlashtirib, Alfa Sentavrga 20 yilda yetib borishni ko'zlamoqda.</p>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="interactive-zone">
+    <p>© 2026 Toxa Kashfiyot Ilmiy Ensiklopediyasi. Barcha 10 ta bob fundamental tadqiqotlar va kashfiyotlarga asoslangan.</p>
+    <p style="margin-top:8px;color:var(--neon-green);font-size:0.8rem;">Ilm-fan chegaralari — inson tafakkurining cheksizligidir.</p>
+  </footer>
+</div>
+
+<script>
+// Sichqonchaga javob beruvchi yulduzlar tarmog'i (Interactive Particle Network)
+const canvas = document.getElementById('particleNet');
+const ctx = canvas.getContext('2d');
+let w, h;
+
+function fit(){
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+fit();
+window.addEventListener('resize', fit);
+
+const mouse = { x: -1000, y: -1000, radius: 170 };
+window.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+window.addEventListener('mouseleave', () => {
+  mouse.x = -1000;
+  mouse.y = -1000;
+});
+
+const dots = [];
+const COUNT = 95;
+for(let i=0; i<COUNT; i++){
+  dots.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.7,
+    vy: (Math.random() - 0.5) * 0.7,
+    radius: Math.random() * 2 + 1,
+    color: Math.random() > 0.4 ? 'rgba(57, 255, 20,' : 'rgba(0, 245, 255,'
+  });
+}
+
+function renderNetwork(){
+  ctx.clearRect(0,0,w,h);
+
+  for(let i=0; i<dots.length; i++){
+    let p = dots[i];
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if(p.x < 0 || p.x > w) p.vx *= -1;
+    if(p.y < 0 || p.y > h) p.vy *= -1;
+
+    let dx = mouse.x - p.x;
+    let dy = mouse.y - p.y;
+    let dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist < mouse.radius){
+      let angle = Math.atan2(dy, dx);
+      let force = (mouse.radius - dist) / mouse.radius;
+      p.x -= Math.cos(angle) * force * 3;
+      p.y -= Math.sin(angle) * force * 3;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.radius, 0, Math.PI*2);
+    ctx.fillStyle = p.color + '0.8)';
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = '#39ff14';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    for(let j=i+1; j<dots.length; j++){
+      let p2 = dots[j];
+      let d = Math.hypot(p.x - p2.x, p.y - p2.y);
+      if(d < 110){
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(57, 255, 20, ${0.25 * (1 - d/110)})`;
+        ctx.lineWidth = 0.8;
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  requestAnimationFrame(renderNetwork);
+}
+renderNetwork();
+
+// Matn: Kod yozilayotgandek: 'Sirlarni ochamiz...', 'Ilm-fan ufqlari...', 'Yangi dunyoni kashf eting...'
+const sciCodePhrases = [
+  "Sirlarni ochamiz...",
+  "Ilm-fan ufqlari kengaymoqda...",
+  "Yangi dunyoni kashf eting...",
+  "Kvant hisoblashlar faollashtirildi...",
+  "10 ta buyuk ilmiy bob tadqiq etilmoqda..."
+];
+
+let pNum = 0;
+let cPos = 0;
+let isErasing = false;
+const codeEl = document.getElementById('codeTypingTarget');
+
+function codeTypeTick(){
+  const word = sciCodePhrases[pNum % sciCodePhrases.length];
+  if(isErasing){
+    codeEl.textContent = word.substring(0, cPos - 1);
+    cPos--;
+    if(cPos === 0){
+      isErasing = false;
+      pNum++;
+      setTimeout(codeTypeTick, 350);
+      return;
+    }
+    setTimeout(codeTypeTick, 30);
+  } else {
+    codeEl.textContent = word.substring(0, cPos + 1);
+    cPos++;
+    if(cPos === word.length){
+      isErasing = true;
+      setTimeout(codeTypeTick, 2300);
+      return;
+    }
+    setTimeout(codeTypeTick, 70);
+  }
+}
+codeTypeTick();
+
+// Glitch slayd-shou
+const gBox = document.getElementById('glitchBox');
+const gSlides = document.querySelectorAll('.glitch-slide');
+let gIdx = 0;
+
+setInterval(() => {
+  if(!gBox || gSlides.length === 0) return;
+  gBox.classList.add('glitching');
+  setTimeout(() => {
+    gSlides[gIdx].classList.remove('active');
+    gIdx = (gIdx + 1) % gSlides.length;
+    gSlides[gIdx].classList.add('active');
+    setTimeout(() => {
+      gBox.classList.remove('glitching');
+    }, 180);
+  }, 150);
+}, 5000);
+
+// De Broyl To'lqin Uzunligi Kalkulyatori
+function calcDeBroglie(){
+  const hPlank = 6.62607015e-34;
+  const m = parseFloat(document.getElementById('deBroglieMass').value);
+  const v = parseFloat(document.getElementById('deBroglieVel').value);
+  const out = document.getElementById('deBroglieOut');
+
+  if(isNaN(m) || isNaN(v) || m <= 0 || v <= 0){
+    out.textContent = "Iltimos, musbat sonlar kiriting!";
+    return;
+  }
+  const lambda = hPlank / (m * v);
+  out.innerHTML = `To'lqin uzunligi λ = <strong>${lambda.toExponential(3)} m</strong> (Kvant to'lqin tabiati)`;
+}
+
+// Multilingual switcher
+function setLang(lang){
+  document.querySelectorAll('.l-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
+  });
+}
+</script>
+</body>
+</html>
